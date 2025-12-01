@@ -12,11 +12,11 @@ return {
       ["<C-l>"] = { "select_and_accept", "fallback" },
       ["<C-p>"] = { "scroll_documentation_up", "fallback" },
       ["<C-n>"] = { "scroll_documentation_down", "fallback" },
-      ["<C-space>"] = { "show", "show_documentation", "hide_documentation" },
+      ["<C-h>"] = { "show", "show_documentation", "hide_documentation" },
       ["<C-e>"] = { "hide", "fallback" },
       ["<Tab>"] = { "snippet_forward", "fallback" },
       ["<S-Tab>"] = { "snippet_backward", "fallback" },
-      ["<C-k>"] = { "show_signature", "hide_signature", "fallback" },
+      -- ["<C-k>"] = { "show_signature", "hide_signature", "fallback" },
     },
     appearance = {
       nerd_font_variant = "mono"

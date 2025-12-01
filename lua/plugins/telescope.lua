@@ -6,18 +6,11 @@ return {
       defaults = {
         borderchars = { "━", "┃", "━", "┃", "┏", "┓", "┛", "┗" },
       },
-      mappings = {
-        n = {
-          ["q"] = require("telescope.actions").close,
-        }
-      }
     },
     config = function ()
       local builtin = require("telescope.builtin")
       vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "Telescope find files" })
       vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Telescope buffers" })
-      -- vim.keymap.set("n", "<leader>g", builtin.live_grep, { desc = "Telescope live grep" })
-      -- vim.keymap.set("n", "<leader>h", builtin.help_tags, { desc = "Telescope help tags" })
     end,
   },
   {
@@ -27,7 +20,7 @@ return {
     config = function ()
       local telescope = require("telescope")
       telescope.load_extension("file_browser")
-      vim.keymap.set("n", "<leader>fb",
+      vim.keymap.set("n", "<leader>fd",
         function ()
           telescope.extensions.file_browser.file_browser({initial_mode = "normal"})
         end,
