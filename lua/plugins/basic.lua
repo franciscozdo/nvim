@@ -23,6 +23,7 @@ return {
       scope = { enabled = false },
     },
   },
+  { "MeanderingProgrammer/render-markdown.nvim" },
   -- {
   --   "nvim-treesitter/nvim-treesitter",
   --   build = function ()
