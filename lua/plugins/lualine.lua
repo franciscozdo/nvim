@@ -22,7 +22,7 @@ return {
   opts = {
     options = {
       icons_enabled = false,
-      theme = "gruvbox-material",
+      theme = "nord",
       component_separators = { left = "", right = ""},
       section_separators = { left = "", right = ""},
       disabled_filetypes = {
@@ -54,7 +54,13 @@ return {
         }
       },
       lualine_c = {"diagnostics"},
-      lualine_x = {"encoding", "filetype", tabs, { spell, color = { fg = "lightgreen" } } },
+      lualine_x = {
+        "encoding",
+        "filetype",
+        { "lsp_status", color = { fg = "lightblue" } },
+        tabs,
+        { spell, color = { fg = "lightgreen" } },
+      },
       lualine_y = {"progress"},
       lualine_z = {"location"}
     },

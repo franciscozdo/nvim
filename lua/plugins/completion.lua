@@ -45,6 +45,12 @@ return {
     },
     sources = {
       default = { "lsp", "buffer", "snippets", "path" },
+      providers = {
+        buffer = {
+          min_keyword_length = 4,
+          max_items = 6,
+        },
+      },
     },
   },
   opts_extend = { "sources.default" }

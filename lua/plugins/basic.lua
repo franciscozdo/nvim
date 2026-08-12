@@ -15,15 +15,15 @@ return {
       vim.o.timeoutlen = 300
     end,
   },
-  {
-    "lukas-reineke/indent-blankline.nvim", -- Indent guides for Neovim
-    main = "ibl",
-    opts = {
-      indent = { char = "▏" },
-      scope = { enabled = false },
-    },
-  },
-  { "MeanderingProgrammer/render-markdown.nvim" },
+  -- {
+  --   "lukas-reineke/indent-blankline.nvim", -- Indent guides for Neovim
+  --   main = "ibl",
+  --   opts = {
+  --     indent = { char = "▏" },
+  --     scope = { enabled = false },
+  --   },
+  -- },
+  -- { "MeanderingProgrammer/render-markdown.nvim" },
   -- {
   --   "nvim-treesitter/nvim-treesitter",
   --   build = function ()

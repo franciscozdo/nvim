@@ -2,6 +2,7 @@ local function config_lsp()
   vim.lsp.enable("rust_analyzer")
   vim.lsp.enable("clangd")
   vim.lsp.enable("zls")
+  vim.lsp.enable("pylsp")
 
   -- Show diagnostics inline
   vim.diagnostic.config({ virtual_text = true })
@@ -32,6 +33,14 @@ local function config_lsp()
     vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
   end
   vim.keymap.set("n", "<leader>i", toggle_inlay_hints, {desc = "Toggle LSP inlay hints"})
+
+  vim.api.nvim_create_autocmd('LspAttach', {
+    callback = function(ev)
+      local client = vim.lsp.get_client_by_id(ev.data.client_id)
+      -- Disable colors provided by LSP
+      client.server_capabilities.semanticTokensProvider = nil
+    end
+  })
 end
 
 return {

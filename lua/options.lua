@@ -59,3 +59,5 @@ vim.g.netrw_keepdir=0
 -- Other
 vim.o.scrolloff = 8  -- scroll offwidth so it's not the very bottom
 vim.o.mouse = 'a'  -- always enable mouse mode
+
+vim.cmd.colorscheme("torte")
