@@ -1,0 +1,41 @@
+{
+  "plugins": {
+    "alabaster.nvim": {
+      "rev": "1fc9e29fbbce94f127cc8b21960b7e3c85187960",
+      "src": "https://git.sr.ht/~p00f/alabaster.nvim"
+    },
+    "blink.cmp": {
+      "rev": "78336bc89ee5365633bcf754d93df01678b5c08f",
+      "src": "https://github.com/saghen/blink.cmp",
+      "version": "1.0.0 - 2.0.0"
+    },
+    "guess-indent.nvim": {
+      "rev": "84a4987ff36798c2fc1169cbaff67960aed9776f",
+      "src": "https://github.com/nmac427/guess-indent.nvim"
+    },
+    "lualine.nvim": {
+      "rev": "221ce6b2d999187044529f49da6554a92f740a96",
+      "src": "https://github.com/nvim-lualine/lualine.nvim"
+    },
+    "nvim-lspconfig": {
+      "rev": "06aa01dd2fbc5ae0b0da17789c04d1a2c793e731",
+      "src": "https://github.com/neovim/nvim-lspconfig"
+    },
+    "nvim-web-devicons": {
+      "rev": "ff24e6b2dca4468aceb55418aa6938273dadb8eb",
+      "src": "https://github.com/nvim-tree/nvim-web-devicons"
+    },
+    "remember.nvim": {
+      "rev": "83bc26a11af95527554a5a0168ee042808535bd8",
+      "src": "https://github.com/vladdoster/remember.nvim"
+    },
+    "vim-cool": {
+      "rev": "9ea940c0d537e55de0de4c0298c04b976960fb12",
+      "src": "https://github.com/romainl/vim-cool"
+    },
+    "which-key.nvim": {
+      "rev": "3aab2147e74890957785941f0c1ad87d0a44c15a",
+      "src": "https://github.com/folke/which-key.nvim"
+    }
+  }
+}
