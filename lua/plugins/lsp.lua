@@ -3,6 +3,7 @@ local function config_lsp()
   vim.lsp.enable("clangd")
   vim.lsp.enable("zls")
   vim.lsp.enable("pylsp")
+  vim.lsp.enable("gopls")
 
   -- Show diagnostics inline
   vim.diagnostic.config({ virtual_text = true })
