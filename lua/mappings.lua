@@ -11,9 +11,8 @@ map("n", "+", ":horizontal resize +5<CR>", {desc = "Horizontal resize +"})
 map("n", "_", ":horizontal resize -5<CR>", {desc = "Horizontal resize -"})
 
 -- Tab handling mappings
-map("n", "<leader>t", ":tabedit ", {desc = "Open new tab"})
-map("n", "<leader>n", ":tabn<CR> ", {desc = "Go to next tab"})
-map("n", "<leader>m", ":tabp<CR> ", {desc = "Go to prev tab"})
+map("n", "<leader>n", ":bnext<CR> ", {desc = "Go to next buffer"})
+map("n", "<leader>m", ":bprevious<CR> ", {desc = "Go to prev buffer"})
 
 -- Toggle spelling
 local function toggle_spell_check()

@@ -26,6 +26,81 @@ vim.cmd.colorscheme("alabaster")
 -- lualine config
 vim.o.showmode = false
 
+-- lualine helpers
+local function tabs()
+  local expand = (vim.o.expandtab and "+" or "")
+  return string.format("ts=%d%s", vim.o.tabstop, expand)
+end
+
+local function spell()
+  if vim.o.spell then
+    return "󰓆 "
+  else
+    return ""
+  end
+end
+
+-- MRU buffer list
+local visit_seq = 0
+local last_visit = {}
+
+vim.api.nvim_create_autocmd("BufEnter", {
+  callback = function(ev)
+    if vim.bo[ev.buf].buflisted then
+      visit_seq = visit_seq + 1
+      last_visit[ev.buf] = visit_seq
+    end
+  end,
+})
+
+local function buffer_count()
+  return "Bufs: " .. #vim.fn.getbufinfo({ buflisted = 1 })
+end
+
+local function top3_recent_buffers()
+  local cur = vim.api.nvim_get_current_buf()
+  local others = vim.tbl_filter(function(b)
+    return b.bufnr ~= cur
+  end, vim.fn.getbufinfo({ buflisted = 1 }))
+
+  table.sort(others, function(a, b)
+    local va, vb = last_visit[a.bufnr] or 0, last_visit[b.bufnr] or 0
+    if va ~= vb then
+      return va > vb
+    end
+    return a.lastused > b.lastused
+  end)
+
+  local names = {}
+  for i = 1, math.min(3, #others) do
+    local b = others[i]
+    local name = b.name ~= "" and vim.fn.fnamemodify(b.name, ":t") or "[No Name]"
+    if b.changed == 1 then
+      name = name .. " [+]"
+    end
+    table.insert(names, name)
+  end
+
+  return table.concat(names, "  |  ")
+end
+
+
+-- Hide tabline when there is only 1 buffer.
+local tabline_shown
+
+vim.api.nvim_create_autocmd({ "VimEnter", "BufAdd", "BufEnter", "BufDelete", "BufWipeout" }, {
+  callback = function()
+    -- vim.schedule ensures BufDelete/BufWipeout finish before we count buffers
+    vim.schedule(function()
+      local show = #vim.fn.getbufinfo({ buflisted = 1 }) > 1
+      if show ~= tabline_shown then
+        tabline_shown = show
+        require("lualine").hide({ place = { "tabline" }, unhide = show })
+      end
+    end)
+  end,
+})
+
 require("lualine").setup({
   options = {
     icons_enabled = false,
@@ -79,22 +154,10 @@ require("lualine").setup({
     lualine_y = {},
     lualine_z = { "location" },
   },
-  tabline = {},
+  tabline = {
+    lualine_y = { buffer_count, top3_recent_buffers },
+  },
   winbar = {},
   inactive_winbar = {},
   extensions = {},
 })
-
--- lualine helpers
-local function tabs()
-  local expand = (vim.o.expandtab and "+" or "")
-  return string.format("ts=%d%s", vim.o.tabstop, expand)
-end
-
-local function spell()
-  if vim.o.spell then
-    return "󰓆 "
-  else
-    return ""
-  end
-end
