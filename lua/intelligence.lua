@@ -1,3 +1,19 @@
+-- Telecope: hook to build fzf.
+-- Must be before 'nvim-telescope/telescope-fzf-native.nvim' install.
+vim.api.nvim_create_autocmd("PackChanged", {
+  desc = "Build telescope-fzf-native on install/update",
+  callback = function(ev)
+    local name = ev.data.spec.name
+    local kind = ev.data.kind
+    if name == "telescope-fzf-native.nvim" and (kind == "install" or kind == "update") then
+      local res = vim.system({ "make" }, { cwd = ev.data.path }):wait()
+      if res.code ~= 0 then
+        vim.notify("Failed to build telescope-fzf-native:\n" .. (res.stderr or ""), vim.log.levels.ERROR)
+      end
+    end
+  end,
+})
+
 vim.pack.add({
   "https://github.com/neovim/nvim-lspconfig",
   {
@@ -5,6 +21,9 @@ vim.pack.add({
     -- v2 of blink is under development so choose v1
     version = vim.version.range("1.*"),
   },
+  "https://github.com/nvim-lua/plenary.nvim",
+  "https://github.com/nvim-telescope/telescope.nvim",
+  "https://github.com/nvim-telescope/telescope-fzf-native.nvim",
 })
 
 require("blink.cmp").setup({
@@ -83,44 +102,26 @@ local function toggle_inlay_hints()
 end
 vim.keymap.set("n", "<leader>i", toggle_inlay_hints, { desc = "Toggle LSP inlay hints" })
 
--- Disable colors from LSP. Treesitter is enough.
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(ev)
     local client = vim.lsp.get_client_by_id(ev.data.client_id)
     if client then
+      -- Disable colors from LSP. Treesitter is enough.
       client.server_capabilities.semanticTokensProvider = nil
     end
 
-    -- Telescope: show LSP references
-    vim.keymap.set("n", "grr", function()
-      require("telescope.builtin").lsp_references()
-    end, { buffer = ev.buf, desc = "LSP references (Telescope)" })
-
-  end,
-})
-
--- TELESCOPE
---
--- 1. Build hook for telescope-fzf-native (must come BEFORE vim.pack.add)
-vim.api.nvim_create_autocmd("PackChanged", {
-  desc = "Build telescope-fzf-native on install/update",
-  callback = function(ev)
-    local name = ev.data.spec.name
-    local kind = ev.data.kind
-    if name == "telescope-fzf-native.nvim" and (kind == "install" or kind == "update") then
-      local res = vim.system({ "make" }, { cwd = ev.data.path }):wait()
-      if res.code ~= 0 then
-        vim.notify("Failed to build telescope-fzf-native:\n" .. (res.stderr or ""), vim.log.levels.ERROR)
-      end
+    local map = function(lhs, fn, desc)
+      vim.keymap.set("n", lhs, fn, { buffer = ev.buf, desc = desc })
     end
-  end,
-})
 
--- 2. Install Telescope, its required dependency (plenary), and the fzf sorter
-vim.pack.add({
-  "https://github.com/nvim-lua/plenary.nvim",
-  "https://github.com/nvim-telescope/telescope.nvim",
-  "https://github.com/nvim-telescope/telescope-fzf-native.nvim",
+    -- Use telescope builtins instead of default nvim bindings
+    local builtin = require('telescope.builtin')
+    map("gd",  builtin.lsp_definitions,      "LSP definitions (Telescope)")
+    map("gri", builtin.lsp_implementations,  "LSP implementations (Telescope)")
+    map("grt", builtin.lsp_type_definitions, "LSP type definitions (Telescope)")
+    map("grr", builtin.lsp_references,       "LSP references (Telescope)")
+
+  end,
 })
 
 local telescope = require("telescope")
@@ -146,7 +147,7 @@ vim.keymap.set("n", "<leader>fb", function()
       local actions = require("telescope.actions")
       builtin.buffers({
         sort_mru = true, -- most recently used first
-        ignore_current_buffer = true,
+        -- ignore_current_buffer = true,
         attach_mappings = function(_, map)
           map("i", "<C-d>", actions.delete_buffer)
           map("n", "dd", actions.delete_buffer)
